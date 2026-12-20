@@ -1,0 +1,3 @@
+# nothing but the page ships before acceptance
+*.md
+!README.md

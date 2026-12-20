@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CIRRUS-GWP: relational in-context completion with certified acceptance for cradle-to-gate global warming potential in ready-mix concrete environmental product declarations</title>
+<meta name="description" content="CIRRUS-GWP is a relational in-context completion method with certified acceptance for the cradle-to-gate global warming potential of ready-mix concrete environmental product declarations, implemented with TabPFN as the backbone.">
+<meta name="keywords" content="environmental product declaration, embodied carbon, tabular foundation model, in-context learning, selective regression, knowledge graph">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CIRRUS-GWP: relational in-context completion with certified acceptance for cradle-to-gate global warming potential">
+<meta property="og:description" content="Two in-context completion paths conditioned on the supporting declarations of the query plant, inverse-variance weighting, and a certified acceptance threshold on an uncertainty score.">
+<meta property="og:site_name" content="CIRRUS-GWP">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CIRRUS-GWP: relational in-context completion with certified acceptance">
+<meta name="twitter:description" content="Two in-context completion paths conditioned on the supporting declarations of the query plant, inverse-variance weighting, and a certified acceptance threshold on an uncertainty score.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script>document.documentElement.className += " js";</script>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js" defer></script>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <span class="brand">CIRRUS<span class="accent">GWP</span></span>
+    <a class="navlink" href="#abstract">Abstract</a>
+    <a class="navlink" href="#method">Method</a>
+    <a class="navlink" href="#results">Results</a>
+    <a class="navlink" href="#figures">Figures</a>
+    <a class="navlink" href="#data">Data</a>
+  </div>
+</nav>
+
+<header class="section title-section fadein">
+  <h1 class="project-title"><span class="accent">CIRRUS-GWP</span>: relational in-context completion with certified acceptance for cradle-to-gate global warming potential in ready-mix concrete environmental product declarations</h1>
+  <div class="buttons-row">
+    <span class="pill pill-paper pill-disabled">
+      <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2h8l6 6v14H6z"/><path d="M14 2v6h6"/></svg>
+      Paper
+    </span>
+    <a class="pill pill-data" href="https://doi.org/10.17632/r4jgxk2mhn.4" target="_blank" rel="noopener">
+      <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+      Data
+    </a>
+    <a class="pill pill-method" href="#method">
+      <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg>
+      Method
+    </a>
+  </div>
+</header>
+
+<section class="section reveal" id="abstract">
+  <h2>Abstract</h2>
+  <p class="abstract-text">Environmental product declaration (EPD) databases support low-carbon material selection, and a declaration without a usable cradle-to-gate global warming potential (GWP) is excluded from comparison. However, previous machine learning models predict this value from each declaration's own attributes, without controlling the error risk. Therefore, this study proposes Contextual Information for Relational Residual and Uncertainty Screening for Global Warming Potential (CIRRUS-GWP), a relational in-context completion method with certified acceptance. The engineering application is the completion and screening of GWP values in ready-mix concrete EPD databases, with a validated knowledge graph linking completions to their supporting declarations. The contribution in artificial intelligence is a two-path method based on the tabular prior-data fitted network (TabPFN). One path is conditioned on declarations from the same plant, the other corrects a global prediction with their residuals, and both completions are combined through inverse-variance weighting. An uncertainty score from both interval widths is compared with a certified acceptance threshold to accept a completion or refer the declaration for verification. Among 5,145 test queries under declaration masking in a database of 47,413 declarations, 96.1% were accepted with a mean absolute error (MAE) of 0.592 kg CO<sub>2</sub>-eq/m<sup>3</sup>, 45.1% lower than that of TabPFN. At a certified 5% risk of errors above 2.0 kg CO<sub>2</sub>-eq/m<sup>3</sup>, 96.2% of accepted completions were within tolerance. The MAE reductions were significant relative to all baseline models and remained significant relative to the global baseline models for supporting declarations from previous years or an external database.</p>
+</section>
+
+<section class="section wide reveal">
+  <div class="metric-row">
+    <div class="metric-card primary"><div class="value">0.592</div><div class="label">MAE of accepted completions, kg CO<sub>2</sub>-eq/m<sup>3</sup></div></div>
+    <div class="metric-card"><div class="value">45.1%</div><div class="label">MAE reduction relative to TabPFN</div></div>
+    <div class="metric-card accent-green"><div class="value">96.2%</div><div class="label">Accepted completions within tolerance</div></div>
+    <div class="metric-card"><div class="value">82.8%</div><div class="label">MAE reduction relative to TabPFN on the external database</div></div>
+  </div>
+</section>
+
+<section class="section reveal" id="method">
+  <h2>Method</h2>
+  <figure class="architecture">
+    <img src="assets/architecture.jpg" alt="Architecture of CIRRUS-GWP from the inputs to the certified acceptance of a completion.">
+    <figcaption class="caption">Architecture of CIRRUS-GWP, with the relational context path in blue, the global model in orange, the residual correction path in green, and the weighting with the certified acceptance in red.</figcaption>
+  </figure>
+  <div class="module-list">
+    <p><span class="item-label">Supporting declarations</span>The supporting declarations of a query are the declarations of the query plant with an available GWP value, and a query is eligible with at least five of them. The plant identifier is used only to form the support set and is not a model input.</p>
+    <p><span class="item-label">Global model</span>A TabPFN model fitted on the declarations from the training plants provides the global prediction for the query and every supporting declaration, with every GWP field excluded from the model inputs.</p>
+    <p><span class="item-label">Relational context path</span>The backbone is conditioned on a context of the training declarations with the supporting declarations of the query plants. The values declared by the query plant are used in the completion without retraining.</p>
+    <p><span class="item-label">Residual correction path</span>A separate TabPFN model, conditioned on the supporting declarations of the query plant alone, predicts the residual of the global prediction for the query.</p>
+    <p><span class="item-label">Inverse-variance weighting</span>The two completions are combined with weights inversely proportional to the squared interval widths. The path with the narrower predictive distribution is assigned the larger weight for an individual query.</p>
+    <p><span class="item-label">Uncertainty score</span>Each interval width is expressed as its percentile among the calibration queries, with the larger of the two percentiles as the uncertainty score. A score is available for every eligible query before any verification.</p>
+    <p><span class="item-label">Certified acceptance</span>The learn-then-test framework certifies the acceptance threshold on calibration plants for a stated tolerance and risk level of the exceedance rate. An accepted completion is accompanied by a prediction interval, whereas the declaration is otherwise referred for verification.</p>
+    <p><span class="item-label">Knowledge graph</span>A knowledge graph validated through SHACL constraints and SPARQL queries links every completion to its supporting declarations.</p>
+  </div>
+</section>
+
+<section class="section wide reveal" id="results">
+  <h2>Results</h2>
+  <p class="lead">Comparison with the global baseline models on the accepted test completions under declaration masking, where the value is missing for single declarations. Under document masking, the value is missing for every declaration of the plant document of the query. No plant appears in two of the training, calibration, and test datasets. Lower is better for MAE, RMSE, and MdRE.</p>
+  <h3 class="results-subhead">Declaration masking, 4,943 accepted completions</h3>
+  <div class="table-wrap">
+    <table data-sortable data-lower="1,2,3">
+      <thead>
+        <tr><th>Model</th><th class="num">MAE</th><th class="num">RMSE</th><th class="num">MdRE (%)</th><th class="num">Within tolerance (%)</th><th class="num">Identical after rounding (%)</th><th class="num">Error reduction (%)</th></tr>
+      </thead>
+      <tbody>
+        <tr class="ours"><td>CIRRUS-GWP (proposed)</td><td class="num">0.592</td><td class="num">0.971</td><td class="num">0.128</td><td class="num">96.2</td><td class="num">58.3</td><td class="num">&ndash;</td></tr>
+        <tr><td>TabPFN</td><td class="num">1.079</td><td class="num">2.366</td><td class="num">0.206</td><td class="num">88.1</td><td class="num">38.6</td><td class="num">45.1</td></tr>
+        <tr><td>RF</td><td class="num">4.137</td><td class="num">7.403</td><td class="num">0.702</td><td class="num">46.5</td><td class="num">13.7</td><td class="num">85.7</td></tr>
+        <tr><td>LightGBM</td><td class="num">4.162</td><td class="num">6.787</td><td class="num">0.840</td><td class="num">38.8</td><td class="num">10.6</td><td class="num">85.8</td></tr>
+        <tr><td>XGBoost</td><td class="num">4.754</td><td class="num">7.435</td><td class="num">0.958</td><td class="num">34.0</td><td class="num">8.9</td><td class="num">87.5</td></tr>
+        <tr><td>FT-Transformer</td><td class="num">7.920</td><td class="num">11.150</td><td class="num">1.778</td><td class="num">17.4</td><td class="num">4.3</td><td class="num">92.5</td></tr>
+        <tr><td>Linear regression</td><td class="num">14.268</td><td class="num">20.645</td><td class="num">2.818</td><td class="num">12.2</td><td class="num">3.0</td><td class="num">95.8</td></tr>
+        <tr><td>SVR</td><td class="num">23.564</td><td class="num">35.283</td><td class="num">4.824</td><td class="num">7.9</td><td class="num">1.8</td><td class="num">97.5</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="results-subhead">Document masking, 3,074 accepted completions</h3>
+  <div class="table-wrap">
+    <table data-sortable data-lower="1,2,3">
+      <thead>
+        <tr><th>Model</th><th class="num">MAE</th><th class="num">RMSE</th><th class="num">MdRE (%)</th><th class="num">Within tolerance (%)</th><th class="num">Identical after rounding (%)</th><th class="num">Error reduction (%)</th></tr>
+      </thead>
+      <tbody>
+        <tr class="ours"><td>CIRRUS-GWP (proposed)</td><td class="num">0.579</td><td class="num">0.804</td><td class="num">0.137</td><td class="num">97.3</td><td class="num">55.8</td><td class="num">&ndash;</td></tr>
+        <tr><td>TabPFN</td><td class="num">0.845</td><td class="num">1.130</td><td class="num">0.200</td><td class="num">92.6</td><td class="num">39.9</td><td class="num">31.4</td></tr>
+        <tr><td>RF</td><td class="num">2.985</td><td class="num">4.555</td><td class="num">0.599</td><td class="num">51.7</td><td class="num">15.6</td><td class="num">80.6</td></tr>
+        <tr><td>LightGBM</td><td class="num">3.481</td><td class="num">4.929</td><td class="num">0.803</td><td class="num">39.7</td><td class="num">11.2</td><td class="num">83.4</td></tr>
+        <tr><td>XGBoost</td><td class="num">4.304</td><td class="num">6.047</td><td class="num">0.984</td><td class="num">32.7</td><td class="num">8.9</td><td class="num">86.5</td></tr>
+        <tr><td>FT-Transformer</td><td class="num">6.867</td><td class="num">8.934</td><td class="num">1.726</td><td class="num">16.6</td><td class="num">4.1</td><td class="num">91.6</td></tr>
+        <tr><td>Linear regression</td><td class="num">12.453</td><td class="num">17.394</td><td class="num">2.729</td><td class="num">12.6</td><td class="num">3.3</td><td class="num">95.3</td></tr>
+        <tr><td>SVR</td><td class="num">20.332</td><td class="num">29.494</td><td class="num">4.613</td><td class="num">8.1</td><td class="num">1.8</td><td class="num">97.2</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">MAE and RMSE in kg CO<sub>2</sub>-eq/m<sup>3</sup>, with a tolerance of 2.0 kg CO<sub>2</sub>-eq/m<sup>3</sup>. CIRRUS-GWP was significantly more accurate than all seven global baseline models under both masking schemes. Every comparison is based on the paired MAE difference on identical queries, with a bootstrap of whole plants and the Holm adjustment over the family of all 95 comparisons.</p>
+  <h3 class="results-subhead">Further results</h3>
+  <div class="module-list">
+    <p><span class="item-label">Same plant information</span>CIRRUS-GWP was significantly more accurate than every baseline model that used the same plant information. These baseline models included gradient boosting with a plant random intercept and TabPFN corrected by a plant offset or a nearest-neighbor offset. Relative to TabPFN with a plant offset, the error reduction was 34.3% under declaration masking and 24.0% under document masking.</p>
+    <p><span class="item-label">Ablation study</span>Under declaration masking, the MAE over all eligible queries was 13.3% higher without the residual correction path and 3.3% higher without the relational context path. Under document masking, the MAE was 9.5% higher without the relational context path.</p>
+    <p><span class="item-label">Certified acceptance</span>Acceptance thresholds of 0.96 under declaration masking and 0.84 under document masking were certified at a 5% risk of absolute errors above 2.0 kg CO<sub>2</sub>-eq/m<sup>3</sup>. On the test plants, the coverage was 96.1% under declaration masking, with 96.2% of the accepted completions within this tolerance. Under document masking, the coverage was 82.0%, with 97.3% of the accepted completions within the tolerance.</p>
+    <p><span class="item-label">Prospective masking</span>When the supporting declarations were restricted to previous calendar years, the MAE on the accepted completions was 30.2% lower than the MAE of TabPFN. The reductions were significant for all seven global baseline models.</p>
+    <p><span class="item-label">External database</span>For the total GWP of the EPD Norway database, the MAE on the accepted completions on the logarithmic scale was 82.8% lower than the MAE of TabPFN, with significant reductions for every global baseline model. For ten further impact indicators, the significant error reductions over all eligible queries ranged from 63.9% to 79.6%.</p>
+    <p><span class="item-label">Material selection</span>Among 4,599 declarations with accepted completions under declaration masking, 966 shortlist decisions were incorrect under deletion and 1,003 under mean imputation, compared with 14 under completion by CIRRUS-GWP. For selection under a strength requirement with declaration masking, the mean regret was 7.08 kg CO<sub>2</sub>-eq/m<sup>3</sup> under deletion, 3.41 kg CO<sub>2</sub>-eq/m<sup>3</sup> with accepted completions, and 0.06 kg CO<sub>2</sub>-eq/m<sup>3</sup> after verification of the referred declarations. The reductions in both experiments were significant.</p>
+    <p><span class="item-label">Screening of declared values</span>Under declaration masking, 94.0% of the declared values altered by 1% were flagged by the prediction interval of their completion.</p>
+    <p><span class="item-label">Knowledge graph</span>Five validated knowledge graphs linked every completion to its supporting declarations under document masking.</p>
+  </div>
+</section>
+
+<section class="section wide reveal" id="figures">
+  <h2>Figures</h2>
+  <div class="fig-grid">
+    <figure>
+      <img src="assets/baselines.jpg" alt="MAE over all eligible test queries for the baseline models at three levels of plant information, with the MAE of CIRRUS-GWP marked by a vertical line.">
+      <figcaption class="caption">MAE over all eligible test queries for the baseline models at the three levels of plant information, where the vertical line marks the MAE of CIRRUS-GWP, showing (a) declaration masking and (b) document masking.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/selective.jpg" alt="Risk-coverage curves with the calibration and test exceedance rates against the uncertainty score threshold.">
+      <figcaption class="caption">Acceptance step under the two masking schemes, showing (a) the MAE on the accepted test completions against the coverage, (b) the calibration exceedance rate with the plant-level upper bound against the uncertainty score threshold, and (c) the test exceedance rate against the uncertainty score threshold.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/external.jpg" alt="Completed against declared total GWP on the external database, with the MAE of CIRRUS-GWP compared with TabPFN for eleven impact indicators.">
+      <figcaption class="caption">Results on the external database, showing (a) the completed against the declared total GWP for the accepted test completions and (b) the MAE of CIRRUS-GWP compared with TabPFN on the base-10 logarithmic scale over all eligible test queries for eleven impact indicators.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section reveal" id="data">
+  <h2>Data</h2>
+  <div class="module-list">
+    <p><span class="item-label">Primary database</span>The public ready-mix concrete EPD database compiled by Broyles et al., available from Mendeley Data at <a href="https://doi.org/10.17632/r4jgxk2mhn.4" target="_blank" rel="noopener">https://doi.org/10.17632/r4jgxk2mhn.4</a>, with 47,413 declarations from 662 plants.</p>
+    <p><span class="item-label">External database</span>The product-specific EPDs published by the EPD Norway program, available from the <a href="https://epdnorway.lca-data.com/resource/datastocks/91413340-7bf0-4f88-a952-0f91cba685df" target="_blank" rel="noopener">public process registry</a>, with 6,533 construction product declarations from 294 owners.</p>
+    <p><span class="item-label">Code and result files</span>The analysis code and the result files will be made available through this page upon acceptance of the paper.</p>
+  </div>
+</section>
+
+</body>
+</html>
