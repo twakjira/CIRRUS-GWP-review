@@ -39,8 +39,6 @@ baseline models and remained significant relative to the global baseline models 
 declarations from previous years or an external database. A validated knowledge graph links each completion to its supporting
 declarations.
 
-Full details, figures, and the sortable results tables are on the project page.
-
 ## Method
 
 | Component | Description |
@@ -78,6 +76,32 @@ query. On the 3,074 accepted completions under this masking scheme, the MAE was 
 CO<sub>2</sub>-eq/m<sup>3</sup>, 31.4% lower than the MAE of TabPFN. CIRRUS-GWP was
 significantly more accurate than all seven global baseline models under both masking schemes,
 with the Holm adjustment over the family of all 95 comparisons.
+
+## Figures
+
+<div align="center">
+<img src="docs/assets/baselines.jpg" width="820" alt="MAE of the baseline models at three levels of plant information">
+</div>
+
+MAE over all eligible test queries for the baseline models at the three levels of plant information,
+where the vertical line marks the MAE of CIRRUS-GWP, showing (a) declaration masking and (b) document
+masking.
+
+<div align="center">
+<img src="docs/assets/selective.jpg" width="820" alt="Risk-coverage curves and exceedance rates">
+</div>
+
+Acceptance step under the two masking schemes, showing (a) the MAE on the accepted test completions
+against the coverage, (b) the calibration exceedance rate with the plant-level upper bound against the
+uncertainty score threshold, and (c) the test exceedance rate against the uncertainty score threshold.
+
+<div align="center">
+<img src="docs/assets/external.jpg" width="820" alt="Results on the external database">
+</div>
+
+Results on the external database, showing (a) the completed against the declared total GWP for the
+accepted test completions and (b) the MAE of CIRRUS-GWP compared with TabPFN on the base-10 logarithmic
+scale over all eligible test queries for eleven impact indicators.
 
 ## Data
 
